@@ -22,6 +22,25 @@ Other models are untested.
 
 Manual control lasts only while `macfan` runs.
 
+## Tested on
+
+MacBook Pro `Mac17,9` (M5 Pro), macOS 27.0.1.
+
+- Passed on hardware with `hwtest.sh`: fixed 50%, max, curve mode, Ctrl-C, TERM,
+  HUP, `macfan auto`, the `kill -9` guard and second-instance refusal.
+- Sleep/wake passed by hand: `max` running, lid closed for 40 s, both fans back
+  at about 7800 RPM when checked after waking. The script's `--sleep` step has
+  not been run to completion.
+- The 95 C override was checked only as a logic test, not on hardware.
+
+To repeat the checks (loud, a few minutes):
+
+    make
+    sudo ./hwtest.sh            # add --sleep to include a scheduled sleep/wake
+
+The script expects this model's RPM range (50% = 5071, max = 7826); adjust those
+numbers on other Macs.
+
 ## Safety behaviour
 
 - Auto mode is restored on Ctrl-C, closed terminal, TERM, errors, and by a guard
